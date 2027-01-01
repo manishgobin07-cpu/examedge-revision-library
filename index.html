@@ -208,3 +208,23 @@ breathStep();},1000);
 <script>
 (function(){var bar=document.querySelector('header .bar');if(!bar)return;var tab=bar.querySelector('a[href="#send"]');var rev=bar.querySelector('a.btn[href="#library"]');if(tab&&rev){rev.after(tab);}})();
 </script>
+<script>
+(function(){
+var bar=document.querySelector('header .bar');
+if(bar&&!bar.querySelector('a[href="#send"]')){var tab=document.createElement('a');tab.className='btn small';tab.href='#send';tab.textContent='SEND';var rev=bar.querySelector('a.btn[href="#library"]');if(rev){rev.after(tab);}else{bar.appendChild(tab);}}
+document.querySelectorAll('[data-feeling]').forEach(function(b){b.addEventListener('click',function(){document.getElementById('feeling-response').textContent=b.getAttribute('data-feeling');});});
+var helpBig=document.getElementById('help-big');
+document.querySelectorAll('.help-card').forEach(function(b){b.addEventListener('click',function(){document.getElementById('help-big-text').textContent=b.getAttribute('data-help');helpBig.hidden=false;document.getElementById('help-close').focus();});});
+document.getElementById('help-close').addEventListener('click',function(){helpBig.hidden=true;});
+document.getElementById('goal-done').addEventListener('click',function(){document.getElementById('goal-response').textContent='🎉 Well done! You did it: '+document.getElementById('goal-choice').value;});
+var timer=null,left=60,elapsed=0;
+var circle=document.getElementById('breath-circle'),btext=document.getElementById('breath-text'),toggle=document.getElementById('breath-toggle');
+function breathStep(){var phase=elapsed%8;if(phase<4){btext.textContent='Breathe in… '+left;circle.style.transform='scale(1.3)';}else{btext.textContent='Breathe out… '+left;circle.style.transform='scale(1)';}}
+toggle.addEventListener('click',function(){
+if(timer){clearInterval(timer);timer=null;toggle.textContent='▶️ Keep breathing';btext.textContent='Paused. '+left+' seconds left.';return;}
+if(left<=0){left=60;elapsed=0;}
+toggle.textContent='⏸️ Pause';breathStep();
+timer=setInterval(function(){left--;elapsed++;if(left<=0){clearInterval(timer);timer=null;circle.style.transform='scale(1)';btext.textContent='🎉 Well done. You are calm.';toggle.textContent='▶️ Start again';left=60;elapsed=0;return;}breathStep();},1000);
+});
+})();
+</script>

@@ -107,3 +107,101 @@ document.getElementById('start').onclick=function(){const pool=shown.length?show
 document.getElementById('quizq').innerHTML='<span class=tag>Year '+current[0]+' '+current[1]+' · '+current[2]+'</span><br><strong>'+current[6]+'</strong>';document.getElementById('feedback').textContent='';
 const box=document.getElementById('opts');box.innerHTML='';opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=function(){total++;const ok=o===current[7];if(ok)score++;document.getElementById('score').textContent=score+' / '+total;document.getElementById('feedback').textContent=ok?'Correct — well done!':'Not quite. Answer: '+current[7];box.querySelectorAll('button').forEach(x=>x.disabled=true);};box.appendChild(b);});};
 </script></body></html>
+<style>
+.send{background:#eef6f8;border:3px solid #123a5f;border-radius:24px;padding:28px;margin:28px 0;font-size:20px;line-height:1.5;color:#123a5f}
+.send h2{font-size:36px;margin:0 0 8px}.send h3{font-size:26px;margin:28px 0 12px}
+.send-intro{font-size:22px;margin:0}
+.send-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.send-btn{min-height:72px;border:3px solid #123a5f;border-radius:18px;background:#fff;color:#123a5f;font:inherit;font-weight:700;font-size:21px;padding:14px;cursor:pointer}
+.send-btn span{display:block;margin-top:6px}
+.send-btn:hover{background:#ffe9e4}.send-btn:focus-visible,.send select:focus-visible{outline:4px solid #ffb703;outline-offset:2px}
+.send-response{background:#fff;border-radius:16px;padding:16px 18px;font-size:22px;font-weight:700;min-height:34px}
+.send-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.send-slot{background:#fff;border:3px solid #ff6b57;border-radius:18px;padding:16px;font-size:24px;font-weight:800}
+.send select{display:block;width:100%;min-height:64px;margin-top:10px;font:inherit;font-size:20px;color:#123a5f;background:#fff;border:2px solid #123a5f;border-radius:12px;padding:10px}
+.send-big{background:#fff;border:5px solid #123a5f;border-radius:24px;padding:32px 18px;margin-top:16px;text-align:center}
+.send-big p{font-size:48px;font-weight:800;line-height:1.25;margin:12px 0 24px}
+.send-wide{width:100%;margin-top:14px;background:#ff6b57;color:#fff}
+#breath-circle{width:120px;height:120px;border-radius:50%;background:#ff6b57;color:#fff;display:grid;place-items:center;font-size:44px;margin:18px auto;transition:transform 4s ease-in-out}
+#breath-text{text-align:center;font-size:26px;font-weight:800}
+@media(max-width:560px){header .btn.small{padding:8px 10px;font-size:13px}.send{padding:20px}.send-big p{font-size:38px}}
+</style>
+<section id="send" class="send" aria-labelledby="send-title">
+<h2 id="send-title">🌈 SEND support</h2>
+<p class="send-intro">Take your time. Choose what you need.</p>
+<h3>😊 How do you feel?</h3>
+<div class="send-grid" role="group" aria-label="Feelings check-in">
+<button type="button" class="send-btn" data-feeling="Great. Well done for checking in. You are ready to learn.">😀<span>Good</span></button>
+<button type="button" class="send-btn" data-feeling="Okay is fine. Take one small step at a time.">😐<span>Okay</span></button>
+<button type="button" class="send-btn" data-feeling="That is okay. Look at Now, Next, Then below.">🤔<span>Not sure</span></button>
+<button type="button" class="send-btn" data-feeling="Well done for asking. Show a teacher this screen, or use a help card below.">🙋<span>I need help</span></button>
+</div>
+<p id="feeling-response" class="send-response" aria-live="polite">Tap a feeling.</p>
+<h3>🗓️ Now, Next, Then</h3>
+<div class="send-board">
+<label class="send-slot">▶️ Now<select aria-label="Now activity"><option selected>📐 Maths</option><option>📚 English</option><option>🔬 Science</option><option>📖 Reading</option><option>🌿 Break</option><option>🍽️ Lunch</option><option>🏠 Home</option></select></label>
+<label class="send-slot">⏭️ Next<select aria-label="Next activity"><option>📐 Maths</option><option>📚 English</option><option>🔬 Science</option><option>📖 Reading</option><option selected>🌿 Break</option><option>🍽️ Lunch</option><option>🏠 Home</option></select></label>
+<label class="send-slot">🏁 Then<select aria-label="Then activity"><option>📐 Maths</option><option selected>📚 English</option><option>🔬 Science</option><option>📖 Reading</option><option>🌿 Break</option><option>🍽️ Lunch</option><option>🏠 Home</option></select></label>
+</div>
+<h3>💬 Help cards</h3>
+<p>Tap a card to show it big to a teacher.</p>
+<div class="send-grid">
+<button type="button" class="send-btn help-card" data-help="🙋 I need help">🙋<span>I need help</span></button>
+<button type="button" class="send-btn help-card" data-help="⏸️ Break please">⏸️<span>Break please</span></button>
+<button type="button" class="send-btn help-card" data-help="🎧 Headphones please">🎧<span>Headphones</span></button>
+<button type="button" class="send-btn help-card" data-help="🤫 Quiet space please">🤫<span>Quiet space</span></button>
+<button type="button" class="send-btn help-card" data-help="🚻 Toilet please">🚻<span>Toilet</span></button>
+<button type="button" class="send-btn help-card" data-help="🥤 Drink please">🥤<span>Drink</span></button>
+<button type="button" class="send-btn help-card" data-help="✅ I have finished">✅<span>Finished</span></button>
+</div>
+<div id="help-big" class="send-big" hidden>
+<p id="help-big-text" aria-live="polite"></p>
+<button type="button" id="help-close" class="send-btn">✖ Close</button>
+</div>
+<h3>🎯 One small goal</h3>
+<label>My goal<select id="goal-choice" aria-label="Choose one small goal"><option>📖 Read one page</option><option>✋ Answer one question</option><option>✏️ Write one sentence</option><option>🧹 Tidy my desk</option><option>🥤 Drink some water</option></select></label>
+<button type="button" id="goal-done" class="send-btn send-wide">✅ I did it</button>
+<p id="goal-response" class="send-response" aria-live="polite">Choose one goal. Small steps count.</p>
+<h3>🌬️ Calm breathing</h3>
+<p>One minute. Breathe in. Breathe out.</p>
+<div id="breath-circle" aria-hidden="true">●</div>
+<p id="breath-text" aria-live="polite">Ready?</p>
+<button type="button" id="breath-toggle" class="send-btn send-wide">▶️ Start breathing</button>
+</section>
+<script>
+(function(){
+var send=document.getElementById('send');
+var packs=document.getElementById('packs');
+if(send&&packs&&packs.parentNode){packs.parentNode.insertBefore(send,packs);}
+var bar=document.querySelector('header .bar');
+if(bar&&!bar.querySelector('a[href="#send"]')){
+var tab=document.createElement('a');
+tab.className='btn small';
+tab.href='#send';
+tab.textContent='SEND';
+var rev=bar.querySelector('a[href="#library"]');
+if(rev&&rev.nextSibling){bar.insertBefore(tab,rev.nextSibling);}else{bar.appendChild(tab);}
+}
+document.querySelectorAll('[data-feeling]').forEach(function(b){b.addEventListener('click',function(){document.getElementById('feeling-response').textContent=b.getAttribute('data-feeling');});});
+var helpBig=document.getElementById('help-big');
+document.querySelectorAll('.help-card').forEach(function(b){b.addEventListener('click',function(){document.getElementById('help-big-text').textContent=b.getAttribute('data-help');helpBig.hidden=false;document.getElementById('help-close').focus();});});
+document.getElementById('help-close').addEventListener('click',function(){helpBig.hidden=true;});
+document.getElementById('goal-done').addEventListener('click',function(){document.getElementById('goal-response').textContent='🎉 Well done! You did it: '+document.getElementById('goal-choice').value;});
+var timer=null,left=60,elapsed=0;
+var circle=document.getElementById('breath-circle'),btext=document.getElementById('breath-text'),toggle=document.getElementById('breath-toggle');
+function breathStep(){
+var phase=elapsed%8;
+if(phase<4){btext.textContent='Breathe in… '+left;circle.style.transform='scale(1.3)';}
+else{btext.textContent='Breathe out… '+left;circle.style.transform='scale(1)';}
+}
+toggle.addEventListener('click',function(){
+if(timer){clearInterval(timer);timer=null;toggle.textContent='▶️ Keep breathing';btext.textContent='Paused. '+left+' seconds left.';return;}
+if(left<=0){left=60;elapsed=0;}
+toggle.textContent='⏸️ Pause';
+breathStep();
+timer=setInterval(function(){left--;elapsed++;
+if(left<=0){clearInterval(timer);timer=null;circle.style.transform='scale(1)';btext.textContent='🎉 Well done. You are calm.';toggle.textContent='▶️ Start again';left=60;elapsed=0;return;}
+breathStep();},1000);
+});
+})();
+</script>
